@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дорожня карта підготовки магістрів кафедри ІТТС ІФНТУНГ до захисту кваліфікаційної роботи у грудні 2026 року.">
+  <title>Дорожня карта магістра — кафедра ІТТС ІФНТУНГ</title>
+  <style>
+    :root {
+      --ink: #171325;
+      --muted: #625d70;
+      --paper: #fdf6ea;
+      --surface: #fffdf9;
+      --purple: #7c5cff;
+      --pink: #ff5d73;
+      --blue: #2fa0ff;
+      --lime: #c6f135;
+      --yellow: #ffcf3f;
+      --line: #e8e0d6;
+      --shadow: 0 14px 40px rgba(23, 19, 37, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 32px 18px 56px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(124,92,255,.10), transparent 23rem),
+        radial-gradient(circle at 95% 18%, rgba(47,160,255,.10), transparent 22rem),
+        var(--paper);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.62;
+    }
+    .page { width: min(100%, 960px); margin: 0 auto; }
+    .topline {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px; color: var(--muted);
+      font-size: .78rem; font-weight: 750; letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 13px; height: 13px; border-radius: 4px;
+      background: var(--purple); box-shadow: 7px 5px 0 var(--yellow);
+      transform: rotate(-12deg); margin-right: 7px;
+    }
+    .year-pill {
+      padding: 6px 12px; border: 1px solid rgba(124,92,255,.25);
+      border-radius: 999px; background: rgba(255,255,255,.65); color: var(--purple);
+      letter-spacing: .04em; white-space: nowrap;
+    }
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(28px, 6vw, 54px);
+      border-radius: 28px; color: #fff; background: var(--ink); box-shadow: var(--shadow);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .hero::before {
+      width: 260px; height: 260px; right: -70px; top: -120px;
+      border: 42px solid rgba(124,92,255,.72);
+    }
+    .hero::after {
+      width: 120px; height: 120px; right: 145px; bottom: -82px;
+      background: var(--yellow); opacity: .95;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 690px; }
+    .eyebrow {
+      margin: 0 0 12px; color: var(--lime); font-size: .78rem;
+      font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0; font-size: clamp(2rem, 5vw, 3.55rem);
+      line-height: 1.06; letter-spacing: -.045em;
+    }
+    .hero-subtitle {
+      max-width: 650px; margin: 17px 0 0; color: rgba(255,255,255,.82);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px;
+    }
+    .hero-meta span {
+      padding: 7px 12px; border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px; background: rgba(255,255,255,.08);
+      font-size: .85rem; font-weight: 650;
+    }
+    .toolbar {
+      display: flex; justify-content: flex-end; margin: 16px 0 22px;
+    }
+    .print-button {
+      border: 0; border-radius: 999px; padding: 11px 18px;
+      color: var(--ink); background: var(--lime); font: inherit;
+      font-weight: 800; cursor: pointer; box-shadow: 0 5px 14px rgba(23,19,37,.10);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .print-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(23,19,37,.15); }
+    .intro {
+      margin: 0 0 22px; padding: 17px 20px; border-left: 4px solid var(--blue);
+      border-radius: 0 14px 14px 0; background: rgba(255,255,255,.72);
+      color: var(--muted);
+    }
+    .steps { display: grid; gap: 15px; }
+    .step {
+      display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 17px;
+      padding: 23px 25px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); box-shadow: 0 5px 18px rgba(23,19,37,.035);
+      break-inside: avoid;
+    }
+    .step-number {
+      display: grid; place-items: center; width: 48px; height: 48px;
+      border-radius: 15px; color: var(--ink); background: var(--lime);
+      font-size: 1.2rem; font-weight: 900;
+    }
+    .step:nth-child(3n+2) .step-number { background: #e8e2ff; color: var(--purple); }
+    .step:nth-child(3n) .step-number { background: #dff2ff; color: #1269ad; }
+    .step h2 { margin: 1px 0 9px; font-size: 1.18rem; line-height: 1.3; letter-spacing: -.015em; }
+    .step p { margin: 8px 0; }
+    .step ul, .step ol { margin: 8px 0 10px; padding-left: 22px; }
+    li { margin: 5px 0; padding-left: 2px; }
+    strong { font-weight: 800; }
+    a { color: #5b43d6; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:hover { color: #3823a8; }
+    .date {
+      display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px;
+      padding: 5px 10px; border-radius: 999px; background: #fff1c8;
+      color: #775400; font-size: .82rem; font-weight: 850;
+    }
+    .callout {
+      margin: 13px 0 5px; padding: 13px 15px; border-radius: 13px;
+      background: #fff4f4; border: 1px solid #ffd6dc;
+    }
+    .callout.info { background: #eef7ff; border-color: #cde9ff; }
+    .callout.success { background: #f4f9df; border-color: #e2efad; }
+    .file-example {
+      display: block; margin: 9px 0; padding: 13px 15px; border-radius: 12px;
+      border: 1px dashed var(--purple); background: #f4f0ff;
+      color: #39278f; font-family: Consolas, "Courier New", monospace;
+      font-size: .96rem; font-weight: 800; overflow-wrap: anywhere;
+    }
+    .placeholder {
+      display: inline-block; min-width: 180px; padding: 2px 7px;
+      border-bottom: 1px dashed var(--pink); color: #a52c45;
+      font-weight: 750;
+    }
+    .dates {
+      margin-top: 28px; padding: 25px; border-radius: 22px;
+      background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+    .dates h2 { margin: 0 0 15px; font-size: 1.35rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .final-note {
+      margin-top: 20px; padding: 20px 22px; border-radius: 18px;
+      background: var(--ink); color: white; font-weight: 650;
+    }
+    .final-note strong { color: var(--lime); }
+    .footer {
+      margin-top: 24px; text-align: center; color: var(--muted); font-size: .82rem;
+    }
+    @media (max-width: 620px) {
+      body { padding: 17px 12px 35px; }
+      .topline { align-items: flex-start; font-size: .68rem; }
+      .step { grid-template-columns: 42px minmax(0,1fr); gap: 12px; padding: 18px 15px; }
+      .step-number { width: 38px; height: 38px; border-radius: 12px; }
+      .dates { padding: 17px 13px; overflow-x: auto; }
+      th, td { padding: 9px 8px; font-size: .88rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      @page { size: A4; margin: 14mm 13mm; }
+      body { padding: 0; background: #fff; font-size: 10pt; }
+      .page { width: 100%; }
+      .topline { margin-bottom: 10px; }
+      .hero { padding: 25px 28px; border-radius: 14px; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .hero::before, .hero::after { display: none; }
+      h1 { font-size: 25pt; }
+      .toolbar { display: none; }
+      .step, .dates { box-shadow: none; }
+      .step { padding: 14px 16px; grid-template-columns: 42px minmax(0,1fr); gap: 12px; }
+      .step-number, .date, .callout, .file-example, .final-note, th {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+      }
+      a { color: inherit; text-decoration: none; }
+      a::after { content: ""; }
+      .final-note { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>ІФНТУНГ · Кафедра ІТТС</div>
+      <span class="year-pill">Грудень 2026</span>
+    </div>
+
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">План дій · від фінальної версії до захисту</p>
+        <h1>Дорожня карта<br>магістра</h1>
+        <p class="hero-subtitle">Підготовка до захисту кваліфікаційної (магістерської) роботи</p>
+        <div class="hero-meta">
+          <span>Кафедра ІТТС</span>
+          <span>ФІТ</span>
+          <span>2026 рік</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button class="print-button" type="button" onclick="window.print()">↗ Роздрукувати дорожню карту</button>
+    </div>
+
+    <p class="intro">Рухайтеся послідовно за етапами та дотримуйтеся встановлених термінів. Фінальна електронна версія роботи, файл для перевірки на академічний плагіат і друкований примірник мають бути ідентичними за змістом.</p>
+
+    <section class="steps" aria-label="Етапи підготовки до захисту">
+      <article class="step">
+        <div class="step-number">01</div>
+        <div>
+          <h2>Підготовка та погодження магістерської роботи</h2>
+          <ol>
+            <li>Завершити підготовку магістерської роботи.</li>
+            <li>Представити роботу науковому керівнику для перевірки.</li>
+            <li>Після усунення зауважень погодити з керівником остаточну версію магістерської роботи.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">02</div>
+        <div>
+          <h2>Проходження нормоконтролю</h2>
+          <span class="date">11–22 грудня 2026 року</span>
+          <ul>
+            <li>Представити погоджену науковим керівником магістерську роботу для проходження нормоконтролю.</li>
+            <li><strong>Місце:</strong> аудиторія 1-309.</li>
+            <li><strong>Час:</strong> 09:00–11:00.</li>
+            <li><strong>Нормоконтролер:</strong> асистент кафедри ІТТС Мірзоєва Олександра Юріївна.</li>
+          </ul>
+          <div class="callout">
+            <strong>Зверніть увагу!</strong> Під час планування візиту враховуйте графіки відключення електроенергії. У разі відсутності електропостачання звертайтеся до Бурди Мирослава Йосиповича за телефоном:
+            <br><span class="placeholder">+38 050 228 16 00</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">03</div>
+        <div>
+          <h2>Усунення зауважень та передача фінальної версії науковому керівнику</h2>
+          <ol>
+            <li>Внести всі виправлення за результатами нормоконтролю.</li>
+            <li>Зберегти остаточну версію магістерської роботи у форматі PDF.</li>
+            <li>Надіслати PDF-файл на електронну пошту своєму науковому керівнику.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">04</div>
+        <div>
+          <h2>Перевірка магістерської роботи на академічний плагіат</h2>
+          <span class="date">Передати на перевірку до 23 грудня 2026 року</span>
+          <ul>
+            <li>Науковий керівник передає повністю готову фінальну версію магістерської роботи на перевірку академічного плагіату.</li>
+            <li><strong>Відповідальна за перевірку:</strong> доцент кафедри ІТТС Штаєр Лідія Омелянівна.</li>
+            <li>На перевірку подається остаточна версія роботи у форматі PDF — саме та, яка буде надалі роздрукована та подана до захисту.</li>
+          </ul>
+          <p><strong>Вимога до назви PDF-файлу:</strong> назва має містити рік, прізвище та ініціали студента, факультет, кафедру й шифр академічної групи. Замість слів «ПрізвищеІ.П.» студент зазначає власне прізвище та ініціали. Використовуйте такий самий шифр і назву файлу на наступному етапі — під час підготовки документів для репозитарію.</p>
+          <code class="file-example">2026_ПрізвищеІ.П._ФІТ_ІТТС_АКСм-25-1.pdf</code>
+          <p>Після проведення перевірки викладач надсилає студенту на електронну пошту результат перевірки на академічний плагіат.</p>
+          <ul>
+            <li><strong>Позитивний результат:</strong> студент переходить до наступного етапу підготовки роботи.</li>
+            <li><strong>Негативний результат:</strong> студент оформлює заяву на повторну перевірку, здійснює оплату повторної перевірки та подає роботу повторно.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">05</div>
+        <div>
+          <h2>Накладання кваліфікованого електронного підпису (КЕП)</h2>
+          <p>Після отримання позитивного результату перевірки на академічний плагіат студент повинен:</p>
+          <ol>
+            <li>Накласти кваліфікований електронний підпис (КЕП) на остаточну версію магістерської роботи у форматі PDF.</li>
+            <li>Переконатися, що підписаний файл відкривається та містить коректний електронний підпис.</li>
+          </ol>
+          <p><strong>Відеоінструкція щодо накладання КЕП:</strong> <a href="https://drive.google.com/file/d/1EWhblUWJhKOeY-Qb4WN7C2gGBxofVBz9/view" target="_blank" rel="noopener noreferrer">переглянути відеоінструкцію</a>.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">06</div>
+        <div>
+          <h2>Генерація декларації про використання штучного інтелекту (ШІ)</h2>
+          <p>Після накладання КЕП та перед завантаженням роботи до репозитарію студент зобов’язаний:</p>
+          <ol>
+            <li>Керуватися «Положенням про загальні політики використання інструментів генеративного штучного інтелекту в навчальному процесі ІФНТУНГ» (затверджене наказом університету № 82 від 15 березня 2024 року): <a href="https://drive.google.com/file/d/17bBDaJKlhZPr1R5RAYD__-xCANQLvZUe/view" target="_blank" rel="noopener noreferrer">текст Положення</a>.</li>
+            <li>Згенерувати декларацію за допомогою <a href="https://panbibliotekar.github.io/gaidet-declaration/index-uk.html" target="_blank" rel="noopener noreferrer">офіційного генератора декларації</a>.</li>
+            <li>Дотримуватися <a href="https://drive.google.com/file/d/1uOLDKX9cF7gUBbU5zyFgJDNfMyqLZfHM/view?usp=sharing" target="_blank" rel="noopener noreferrer">покрокової інструкції щодо користування генератором</a>.</li>
+            <li>Зберегти згенеровану декларацію у форматі PDF та додати її до загального пакету документів для завантаження в репозитарій.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">07</div>
+        <div>
+          <h2>Завантаження магістерської роботи до репозитарію університету</h2>
+          <p>Після накладання КЕП та генерації декларації необхідно:</p>
+          <ol>
+            <li>Підготувати повністю готовий пакет документів відповідно до <strong>наказу № 302 від 1 вересня 2026 року «Про внесення змін до Положення про інституційний репозитарій ІФНТУНГ»</strong> та <a href="https://docs.google.com/document/d/1Gatq6-RHxIHW0sweMVW9xR-tIe36LtP_UKhS4hK4Gmw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">вимог до оформлення архіву та складу документів</a>.</li>
+            <li>Надіслати підписаний КЕП PDF-файл магістерської роботи та файл декларації на електронну адресу Криль Мар'яни Орестівни для завантаження до репозитарію університету.
+              <br><strong>Електронна адреса:</strong> <a href="mailto:mariana.kryl@nung.edu.ua">mariana.kryl@nung.edu.ua</a>
+            </li>
+          </ol>
+          <div class="callout info">
+            <strong>Важливо щодо назви файлу та архіву:</strong>
+            <ul>
+              <li>Назва PDF-файлу має відповідати наведеному вище зразку: <strong>2026_ПрізвищеІ.П._ФІТ_ІТТС_АКСм-25-1.pdf</strong> (замість «ПрізвищеІ.П.» вказати власні дані студента).</li>
+              <li>Використовуйте той самий шифр і назву файлу, що й під час подання роботи на перевірку академічного плагіату.</li>
+              <li>Дотримуйтеся вимог до структури та складу архіву, наведених у документі за посиланням.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">08</div>
+        <div>
+          <h2>Подання друкованого примірника магістерської роботи</h2>
+          <span class="date">Кінцевий термін — до 28 грудня 2026 року</span>
+          <p>Студент повинен подати на кафедру:</p>
+          <ul>
+            <li>повністю готову пояснювальну записку (магістерську роботу), роздруковану та зшиту;</li>
+            <li>відгук наукового керівника.</li>
+          </ul>
+          <p><strong>Місце подання:</strong> кафедра ІТТС, аудиторія 1-307.</p>
+          <p>Друкований примірник та відгук необхідні для отримання відповідних підписів.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-number">09</div>
+        <div>
+          <h2>Захист магістерської роботи</h2>
+          <span class="date">29 грудня 2026 року · 10:00</span>
+          <ul>
+            <li><strong>Місце:</strong> аудиторія 1-308.</li>
+            <li><strong>Форма проведення:</strong> очна.</li>
+            <li>Для магістрів, які перебувають за кордоном, передбачено можливість дистанційної участі.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="dates">
+      <h2>Контрольні дати</h2>
+      <table>
+        <thead><tr><th>Термін</th><th>Етап</th></tr></thead>
+        <tbody>
+          <tr><td>11–22 грудня</td><td>Проходження нормоконтролю</td></tr>
+          <tr><td>До 23 грудня</td><td>Передача роботи на перевірку академічного плагіату</td></tr>
+          <tr><td>Після позитивної перевірки</td><td>Накладання КЕП</td></tr>
+          <tr><td>Після накладання КЕП</td><td>Генерація декларації про використання ШІ</td></tr>
+          <tr><td>Після генерації декларації</td><td>Підготовка та надсилання пакета документів до репозитарію</td></tr>
+          <tr><td>До 28 грудня</td><td>Подання друкованої зшитої роботи та відгуку на кафедру</td></tr>
+          <tr><td><strong>29 грудня, 10:00</strong></td><td><strong>Захист магістерської роботи</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="final-note">
+      <strong>Важливо!</strong> Усі етапи підготовки необхідно пройти послідовно та у встановлені терміни. Під час планування кожного етапу обов’язково враховуйте графіки відключення електроенергії та можливі перебої з електропостачанням. Завчасно плануйте виконання всіх процедур, щоб вкластися у визначені терміни. Кінцеві терміни подання робіт не переноситимуться. Зверніть увагу: магістерська робота, не завантажена до інституційного репозитарію університету, не допускається до захисту. Перевірте правильність шифру й назви файлу, наявність КЕП і декларації про використання ШІ, дотримання вимог до архіву та відповідність електронної версії роботи остаточному друкованому примірнику.
+    </div>
+
+    <footer class="footer">ІФНТУНГ · Факультет інформаційних технологій · Кафедра інформаційно-телекомунікаційних технологій та систем</footer>
+  </main>
+</body>
+</html>
